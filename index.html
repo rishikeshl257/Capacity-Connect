@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capacity Connect | Organizational Capability Platform</title>
+
+  <!-- Bootstrap 5 CSS for responsive grid, navbar, and UI components -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons for clean enterprise UI icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Font: Plus Jakarta Sans for modern SaaS typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       TOP NAVIGATION BAR (Shared across all application pages)
+       ========================================================= -->
+  <nav class="navbar navbar-expand-lg sticky-top app-navbar">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#" onclick="showPage('page-landing'); return false;">
+        <span class="brand-icon">
+          <i class="bi bi-diagram-3-fill"></i>
+        </span>
+        <span class="brand-text">Capacity <span class="text-accent">Connect</span></span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+
+      <!-- Navigation Links, Search & Theme Toggle -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" data-page="page-landing" onclick="showPage('page-landing'); return false;">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-page="page-personas" onclick="showPage('page-personas'); return false;">Personas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-page="page-dashboard" onclick="showPage('page-dashboard'); return false;">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-page="page-map" onclick="showPage('page-map'); return false;">Competency Map</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-page="page-skills" onclick="showPage('page-skills'); return false;">Skill Details</a>
+          </li>
+        </ul>
+
+        <!-- Right Controls: Competency Search + Theme Toggle -->
+        <div class="d-flex align-items-center gap-2 position-relative">
+          <div class="search-box">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text" id="competencySearch" class="form-control form-control-sm" placeholder="Search skills..." autocomplete="off">
+            <!-- Live Search Results Dropdown -->
+            <div id="searchResults" class="search-dropdown d-none"></div>
+          </div>
+
+          <button id="themeToggleBtn" class="btn btn-icon" type="button" onclick="toggleTheme()" title="Toggle Light / Dark Theme">
+            <i id="themeIcon" class="bi bi-sun-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       PAGE 1: LANDING PAGE
+       ========================================================= -->
+  <section id="page-landing" class="app-page">
+    <!-- Hero Section with Animated Competency Background -->
+    <header class="hero-section position-relative overflow-hidden">
+      <!-- Decorative Animated Background Nodes (Pure CSS) -->
+      <div class="hero-bg-network" aria-hidden="true">
+        <span class="bg-orb orb-1"></span>
+        <span class="bg-orb orb-2"></span>
+        <span class="bg-orb orb-3"></span>
+        <div class="bg-grid"></div>
+      </div>
+
+      <div class="container position-relative py-5">
+        <div class="row align-items-center gy-5 py-lg-4">
+          <div class="col-lg-7">
+            <span class="badge-pill mb-3 d-inline-flex align-items-center gap-2">
+              <i class="bi bi-stars"></i> Enterprise Capability Intelligence (Demo Prototype)
+            </span>
+            <h1 class="display-4 fw-bold mb-3 hero-title">
+              Connect People, Skills &amp; <span class="text-gradient">Organizational Capability</span>
+            </h1>
+            <p class="lead hero-subtitle mb-4">
+              Capacity Connect unifies competency mapping, structured learning pathways, and role-based capability tracking into one modern digital workspace.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-primary-glow btn-lg" onclick="showPage('page-personas')">
+                Get Started <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+              <button class="btn btn-outline-glass btn-lg" onclick="showPage('page-map')">
+                <i class="bi bi-diagram-3 me-2"></i> Explore Competency Map
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right Preview Card -->
+          <div class="col-lg-5">
+            <div class="glass-card p-4 hero-preview-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="small text-uppercase fw-semibold text-accent">Live Capability Snapshot</span>
+                <span class="demo-tag">Sample Data</span>
+              </div>
+              <div class="d-flex flex-column gap-3">
+                <div class="preview-stat-row">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>AI / ML Readiness</span>
+                    <span class="fw-semibold">78%</span>
+                  </div>
+                  <div class="progress custom-progress">
+                    <div class="progress-bar" style="width: 78%;"></div>
+                  </div>
+                </div>
+                <div class="preview-stat-row">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Cloud Computing</span>
+                    <span class="fw-semibold">82%</span>
+                  </div>
+                  <div class="progress custom-progress">
+                    <div class="progress-bar" style="width: 82%;"></div>
+                  </div>
+                </div>
+                <div class="preview-stat-row">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Cybersecurity Posture</span>
+                    <span class="fw-semibold">71%</span>
+                  </div>
+                  <div class="progress custom-progress">
+                    <div class="progress-bar" style="width: 71%;"></div>
+                  </div>
+                </div>
+              </div>
+              <hr class="border-subtle my-3">
+              <div class="d-flex justify-content-between text-center small">
+                <div>
+                  <div class="fs-5 fw-bold text-accent">6</div>
+                  <div class="text-muted-custom">Core Domains</div>
+                </div>
+                <div>
+                  <div class="fs-5 fw-bold text-accent">3</div>
+                  <div class="text-muted-custom">User Personas</div>
+                </div>
+                <div>
+                  <div class="fs-5 fw-bold text-accent">18+</div>
+                  <div class="text-muted-custom">Skill Pathways</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Platform Introduction & Key Features -->
+    <div class="container py-5">
+      <div class="text-center mx-auto mb-5 section-intro">
+        <span class="text-accent small fw-semibold text-uppercase">Why Capacity Connect</span>
+        <h2 class="fw-bold mt-2">One Platform for Skills Visibility</h2>
+        <p class="text-muted-custom">
+          Organizations often struggle to see how individual skills align with strategic goals. Capacity Connect bridges this gap with an intuitive visual map and guided pathways.
+        </p>
+      </div>
+
+      <!-- Key Features Grid -->
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100 hover-lift">
+            <div class="feature-icon mb-3"><i class="bi bi-diagram-3"></i></div>
+            <h5 class="fw-bold">Interactive Competency Map</h5>
+            <p class="text-muted-custom small mb-0">
+              Visualize how six core competency areas connect directly to overall organizational capability.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100 hover-lift">
+            <div class="feature-icon mb-3"><i class="bi bi-bar-chart-line"></i></div>
+            <h5 class="fw-bold">Capability Indicators</h5>
+            <p class="text-muted-custom small mb-0">
+              Monitor sample proficiency trends, active skill categories, and pathway progress from one dashboard.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100 hover-lift">
+            <div class="feature-icon mb-3"><i class="bi bi-compass"></i></div>
+            <h5 class="fw-bold">Guided Learning Pathways</h5>
+            <p class="text-muted-custom small mb-0">
+              Explore structured skill recommendations tailored for Trainees, Trainers, and Administrators.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainee, Trainer & Admin Overview -->
+      <div class="glass-card p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-4">
+            <span class="text-accent small fw-semibold text-uppercase">Built for Every Role</span>
+            <h3 class="fw-bold mt-1">Three Connected Personas</h3>
+            <p class="text-muted-custom small">
+              Switch between Trainee, Trainer, and Admin perspectives to experience role-focused workflows.
+            </p>
+            <button class="btn btn-primary-glow btn-sm" onclick="showPage('page-personas')">
+              Choose Persona <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+          <div class="col-lg-8">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="role-mini-card p-3 h-100">
+                  <i class="bi bi-mortarboard text-accent fs-4"></i>
+                  <h6 class="fw-bold mt-2">Trainee</h6>
+                  <p class="small text-muted-custom mb-0">Explore skills, follow learning pathways, and track growth.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="role-mini-card p-3 h-100">
+                  <i class="bi bi-person-workspace text-accent fs-4"></i>
+                  <h6 class="fw-bold mt-2">Trainer</h6>
+                  <p class="small text-muted-custom mb-0">Support learners and guide competency development.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="role-mini-card p-3 h-100">
+                  <i class="bi bi-shield-check text-accent fs-4"></i>
+                  <h6 class="fw-bold mt-2">Admin</h6>
+                  <p class="small text-muted-custom mb-0">Manage capability areas and review sample indicators.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Footer -->
+    <footer class="app-footer py-4 mt-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-muted-custom">
+        <div>
+          <strong class="text-main">Capacity Connect</strong> &mdash; Organizational Capability Frontend Prototype
+        </div>
+        <div>
+          Built with HTML5, CSS3, Bootstrap 5 &amp; Vanilla JavaScript (Demo Data Only)
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: PERSONA SELECTION
+       ========================================================= -->
+  <section id="page-personas" class="app-page d-none">
+    <div class="container py-5">
+      <div class="text-center mx-auto mb-5 section-intro">
+        <span class="badge-pill mb-2 d-inline-block">Step 1 &bull; Role Selection</span>
+        <h2 class="fw-bold">Select Your Workspace Persona</h2>
+        <p class="text-muted-custom">
+          Choose a role below to launch its tailored Capacity Connect workspace.
+        </p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Persona 1: Trainee -->
+        <div class="col-md-6 col-lg-4">
+          <div class="glass-card persona-card p-4 h-100 d-flex flex-column">
+            <div class="persona-icon mb-3"><i class="bi bi-mortarboard-fill"></i></div>
+            <h4 class="fw-bold">Trainee</h4>
+            <p class="text-muted-custom small">Build future-ready skills through clear pathways.</p>
+            <ul class="list-unstyled persona-list mb-4">
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>Explore skills</li>
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>View learning pathways</li>
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>Track personal development</li>
+            </ul>
+            <button class="btn btn-primary-glow mt-auto w-100" onclick="selectPersona('Trainee')">
+              Open Trainee Workspace <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Persona 2: Trainer -->
+        <div class="col-md-6 col-lg-4">
+          <div class="glass-card persona-card p-4 h-100 d-flex flex-column">
+            <div class="persona-icon mb-3"><i class="bi bi-person-video3"></i></div>
+            <h4 class="fw-bold">Trainer</h4>
+            <p class="text-muted-custom small">Mentor teams and align training with capability goals.</p>
+            <ul class="list-unstyled persona-list mb-4">
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>Support learners</li>
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>Guide competency development</li>
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>Explore skill categories</li>
+            </ul>
+            <button class="btn btn-primary-glow mt-auto w-100" onclick="selectPersona('Trainer')">
+              Open Trainer Workspace <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Persona 3: Admin -->
+        <div class="col-md-6 col-lg-4">
+          <div class="glass-card persona-card p-4 h-100 d-flex flex-column">
+            <div class="persona-icon mb-3"><i class="bi bi-speedometer2"></i></div>
+            <h4 class="fw-bold">Admin</h4>
+            <p class="text-muted-custom small">Oversee organization-wide skills and analytics.</p>
+            <ul class="list-unstyled persona-list mb-4">
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>Manage organizational capability</li>
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>Explore competency areas</li>
+              <li><i class="bi bi-check-circle-fill text-accent me-2"></i>View dashboard indicators</li>
+            </ul>
+            <button class="btn btn-primary-glow mt-auto w-100" onclick="selectPersona('Admin')">
+              Open Admin Workspace <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: ADMIN / WORKSPACE DASHBOARD
+       ========================================================= -->
+  <section id="page-dashboard" class="app-page d-none">
+    <div class="container-fluid px-lg-4 py-4">
+      <div class="dashboard-layout d-flex gap-4">
+
+        <!-- Collapsible Sidebar -->
+        <aside id="dashboardSidebar" class="glass-card dashboard-sidebar p-3">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-subtle">
+            <span class="sidebar-label fw-bold text-accent small text-uppercase">Workspace Menu</span>
+            <button class="btn btn-icon btn-sm" type="button" onclick="toggleSidebar()" title="Collapse / Expand Sidebar">
+              <i id="sidebarToggleIcon" class="bi bi-layout-sidebar-inset"></i>
+            </button>
+          </div>
+
+          <ul class="nav flex-column gap-2">
+            <li class="nav-item">
+              <a class="sidebar-link active" href="#" data-view="view-overview" onclick="switchDashboardView('view-overview'); return false;">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span class="sidebar-label">Overview</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="sidebar-link" href="#" onclick="showPage('page-map'); return false;">
+                <i class="bi bi-diagram-3-fill"></i>
+                <span class="sidebar-label">Competency Map</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="sidebar-link" href="#" onclick="showPage('page-skills'); return false;">
+                <i class="bi bi-layers-fill"></i>
+                <span class="sidebar-label">Skill Details</span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Learning Hub Features Menu -->
+          <div class="sidebar-label fw-bold text-accent small text-uppercase mt-4 mb-2 pt-3 border-top border-subtle">
+            Learning Hub
+          </div>
+          <ul class="nav flex-column gap-2">
+            <li class="nav-item">
+              <a class="sidebar-link" href="#" data-view="view-mistake-hunter" onclick="switchDashboardView('view-mistake-hunter'); return false;">
+                <i class="bi bi-bug-fill"></i>
+                <span class="sidebar-label">Mistake Hunter</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="sidebar-link" href="#" data-view="view-skill-tracker" onclick="switchDashboardView('view-skill-tracker'); return false;">
+                <i class="bi bi-bar-chart-steps"></i>
+                <span class="sidebar-label">Skill Tracker</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="sidebar-link" href="#" data-view="view-achievements" onclick="switchDashboardView('view-achievements'); return false;">
+                <i class="bi bi-trophy-fill"></i>
+                <span class="sidebar-label">Achievement Palace</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="sidebar-link" href="#" data-view="view-study-planner" onclick="switchDashboardView('view-study-planner'); return false;">
+                <i class="bi bi-calendar2-check-fill"></i>
+                <span class="sidebar-label">Study Planner</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="sidebar-link" href="#" data-view="view-compete" onclick="switchDashboardView('view-compete'); return false;">
+                <i class="bi bi-lightning-charge-fill"></i>
+                <span class="sidebar-label">Compete Arena</span>
+              </a>
+            </li>
+            <li class="nav-item mt-2 pt-2 border-top border-subtle">
+              <a class="sidebar-link" href="#" onclick="showPage('page-personas'); return false;">
+                <i class="bi bi-people-fill"></i>
+                <span class="sidebar-label">Switch Persona</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="sidebar-footer mt-auto pt-4">
+            <div class="p-2 rounded bg-soft-accent small sidebar-label mb-2">
+              <i class="bi bi-info-circle text-accent me-1"></i>
+              Active Role: <strong id="sidebarRoleName">Admin</strong>
+            </div>
+            <button type="button" class="btn btn-outline-glass btn-sm w-100 sidebar-label" onclick="resetStudentProgress()" title="Reset saved localStorage progress">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Progress
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-main flex-grow-1">
+          <!-- Achievement Unlocked / Action Notification Banner -->
+          <div id="globalToastBanner" class="alert alert-info d-none align-items-center justify-content-between mb-3 py-2 px-3 border-subtle" role="alert">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-stars text-accent fs-5"></i>
+              <span id="globalToastMessage" class="small fw-semibold"></span>
+            </div>
+            <button type="button" class="btn-close btn-sm" aria-label="Close" onclick="hideGlobalToast()"></button>
+          </div>
+
+          <!-- =================================================
+               DASHBOARD VIEW 0: OVERVIEW (Preserved + Learning Hub)
+               ================================================= -->
+          <div id="view-overview" class="dashboard-view">
+            <!-- Dashboard Top Bar / Welcome Message -->
+            <div class="glass-card p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+              <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span id="dashboardPersonaBadge" class="badge-pill">Admin Workspace</span>
+                  <span class="demo-tag">Sample Demo Data</span>
+                </div>
+                <h3 id="dashboardWelcome" class="fw-bold mb-1">Welcome back, Capability Admin</h3>
+                <p id="dashboardSubtitle" class="text-muted-custom small mb-0">
+                  Review sample organizational capability indicators, skill categories, and recent demo activity.
+                </p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-glass btn-sm" onclick="showPage('page-personas')">Change Role</button>
+                <button class="btn btn-primary-glow btn-sm" onclick="showPage('page-map')">
+                  <i class="bi bi-diagram-3 me-1"></i> Open Map
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Student Learning Hub (Quick Access to all 5 Features) -->
+            <div class="glass-card p-4 mb-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <span class="badge-pill badge-purple mb-1 d-inline-block"><i class="bi bi-mortarboard-fill me-1"></i>Interactive Learning Hub</span>
+                  <h5 class="fw-bold mb-0">Student Practice &amp; Growth Modules</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3 small">
+                  <span>Total Points: <strong id="hubTotalPoints" class="text-accent">0</strong></span>
+                  <span>Rank: <strong id="hubUserRank" class="text-accent">#7</strong></span>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <!-- Feature 1 Card -->
+                <div class="col-md-6 col-xl">
+                  <div class="hub-feature-card p-3 h-100 d-flex flex-column" onclick="switchDashboardView('view-mistake-hunter')">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="hub-icon hub-icon-blue"><i class="bi bi-bug-fill"></i></span>
+                      <span id="hubMistakeBadge" class="badge bg-primary-subtle text-primary-emphasis">0/9 Solved</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Mistake Hunter</h6>
+                    <p class="small text-muted-custom mb-3">Find &amp; fix bugs in HTML, CSS &amp; JS challenges.</p>
+                    <button type="button" class="btn btn-outline-glass btn-sm mt-auto w-100">Launch Hunter</button>
+                  </div>
+                </div>
+
+                <!-- Feature 2 Card -->
+                <div class="col-md-6 col-xl">
+                  <div class="hub-feature-card p-3 h-100 d-flex flex-column" onclick="switchDashboardView('view-skill-tracker')">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="hub-icon hub-icon-purple"><i class="bi bi-bar-chart-steps"></i></span>
+                      <span id="hubSkillBadge" class="badge bg-info-subtle text-info-emphasis">Beginner</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Skill Tracker</h6>
+                    <p class="small text-muted-custom mb-3">Track HTML, CSS, JS &amp; Logic mastery levels.</p>
+                    <button type="button" class="btn btn-outline-glass btn-sm mt-auto w-100">View Skills</button>
+                  </div>
+                </div>
+
+                <!-- Feature 3 Card -->
+                <div class="col-md-6 col-xl">
+                  <div class="hub-feature-card p-3 h-100 d-flex flex-column" onclick="switchDashboardView('view-achievements')">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="hub-icon hub-icon-gold"><i class="bi bi-trophy-fill"></i></span>
+                      <span id="hubAchievementBadge" class="badge bg-warning-subtle text-warning-emphasis">0/10</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Achievement Palace</h6>
+                    <p class="small text-muted-custom mb-3">Collect badges, stars, trophies &amp; certificates.</p>
+                    <button type="button" class="btn btn-outline-glass btn-sm mt-auto w-100">Open Palace</button>
+                  </div>
+                </div>
+
+                <!-- Feature 4 Card -->
+                <div class="col-md-6 col-xl">
+                  <div class="hub-feature-card p-3 h-100 d-flex flex-column" onclick="switchDashboardView('view-study-planner')">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="hub-icon hub-icon-cyan"><i class="bi bi-calendar2-check-fill"></i></span>
+                      <span id="hubPlannerBadge" class="badge bg-success-subtle text-success-emphasis">0 Pending</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Study Planner</h6>
+                    <p class="small text-muted-custom mb-3">Plan daily/weekly tasks with smart tips.</p>
+                    <button type="button" class="btn btn-outline-glass btn-sm mt-auto w-100">Open Planner</button>
+                  </div>
+                </div>
+
+                <!-- Feature 5 Card -->
+                <div class="col-md-6 col-xl">
+                  <div class="hub-feature-card p-3 h-100 d-flex flex-column" onclick="switchDashboardView('view-compete')">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="hub-icon hub-icon-purple"><i class="bi bi-lightning-charge-fill"></i></span>
+                      <span id="hubCompeteBadge" class="badge bg-danger-subtle text-danger-emphasis">0/6 Done</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Compete Arena</h6>
+                    <p class="small text-muted-custom mb-3">Take daily/weekly quizzes &amp; climb ranks.</p>
+                    <button type="button" class="btn btn-outline-glass btn-sm mt-auto w-100">Enter Arena</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          <!-- Capability Indicator Cards (Sample Data) -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="glass-card p-3 kpi-card">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="small text-muted-custom">Competency Areas</span>
+                  <i class="bi bi-hexagon text-accent fs-5"></i>
+                </div>
+                <div class="fs-3 fw-bold mt-2">6</div>
+                <div class="small text-accent">Core Domains (Demo)</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="glass-card p-3 kpi-card">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="small text-muted-custom">Sample Avg. Proficiency</span>
+                  <i class="bi bi-graph-up-arrow text-accent fs-5"></i>
+                </div>
+                <div class="fs-3 fw-bold mt-2">75%</div>
+                <div class="small text-accent">+4% Demo Trend</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="glass-card p-3 kpi-card">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="small text-muted-custom">Skill Categories</span>
+                  <i class="bi bi-tags text-accent fs-5"></i>
+                </div>
+                <div class="fs-3 fw-bold mt-2">18</div>
+                <div class="small text-muted-custom">Sample Tracks Mapped</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="glass-card p-3 kpi-card">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="small text-muted-custom">Demo Learners</span>
+                  <i class="bi bi-people text-accent fs-5"></i>
+                </div>
+                <div class="fs-3 fw-bold mt-2">240</div>
+                <div class="small text-muted-custom">Illustrative Count</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Competency Statistics Chart + Skill Category Overview -->
+          <div class="row g-4 mb-4">
+            <!-- Interactive Simple CSS/JS Bar Chart -->
+            <div class="col-lg-7">
+              <div class="glass-card p-4 h-100">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div>
+                    <h5 class="fw-bold mb-0">Competency Statistics (Sample)</h5>
+                    <span class="small text-muted-custom">Click any bar to view full skill details</span>
+                  </div>
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button id="btnMetricProficiency" class="btn btn-primary-glow" type="button" onclick="switchChartMetric('proficiency')">Proficiency %</button>
+                    <button id="btnMetricLearners" class="btn btn-outline-glass" type="button" onclick="switchChartMetric('learners')">Learners</button>
+                  </div>
+                </div>
+                <!-- Bars rendered cleanly by script.js -->
+                <div id="dashboardChart" class="simple-bar-chart mt-4"></div>
+              </div>
+            </div>
+
+            <!-- Skill Category Overview -->
+            <div class="col-lg-5">
+              <div class="glass-card p-4 h-100">
+                <h5 class="fw-bold mb-1">Skill Category Overview</h5>
+                <p class="small text-muted-custom mb-4">Sample distribution across capability pillars</p>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Engineering &amp; Cloud Systems</span>
+                    <span class="fw-semibold text-accent">80% (Demo)</span>
+                  </div>
+                  <div class="progress custom-progress">
+                    <div class="progress-bar" style="width: 80%;"></div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Data, AI &amp; Analytics</span>
+                    <span class="fw-semibold text-accent">74% (Demo)</span>
+                  </div>
+                  <div class="progress custom-progress">
+                    <div class="progress-bar" style="width: 74%;"></div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Security &amp; Governance</span>
+                    <span class="fw-semibold text-accent">71% (Demo)</span>
+                  </div>
+                  <div class="progress custom-progress">
+                    <div class="progress-bar" style="width: 71%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Leadership &amp; Communication</span>
+                    <span class="fw-semibold text-accent">85% (Demo)</span>
+                  </div>
+                  <div class="progress custom-progress">
+                    <div class="progress-bar" style="width: 85%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity (Clearly Labelled Sample Data) -->
+          <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Recent Activity</h5>
+              <span class="demo-tag">Sample Feed</span>
+            </div>
+            <div class="list-group list-group-flush activity-list">
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-cpu text-accent me-2"></i>[Sample] <strong>AI / ML</strong> learning pathway updated with beginner lab</span>
+                <span class="small text-muted-custom">Today</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-shield-lock text-accent me-2"></i>[Sample] <strong>Cybersecurity</strong> indicator reached 71% demo benchmark</span>
+                <span class="small text-muted-custom">Yesterday</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-cloud-check text-accent me-2"></i>[Sample] <strong>Cloud Computing</strong> trainer session scheduled</span>
+                <span class="small text-muted-custom">2 days ago</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-chat-dots text-accent me-2"></i>[Sample] <strong>Communication</strong> workshop feedback added</span>
+                <span class="small text-muted-custom">4 days ago</span>
+              </div>
+            </div>
+          </div>
+          </div><!-- End #view-overview -->
+
+          <!-- =================================================
+               DASHBOARD VIEW 1: MISTAKE HUNTER
+               ================================================= -->
+          <div id="view-mistake-hunter" class="dashboard-view d-none">
+            <div class="glass-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <span class="badge-pill badge-purple mb-2 d-inline-block"><i class="bi bi-bug-fill me-1"></i>Interactive Code Debugging</span>
+                <h3 class="fw-bold mb-1">Mistake Hunter</h3>
+                <p class="text-muted-custom small mb-0">Spot intentional errors in JavaScript, HTML, and CSS snippets, fix them, and earn skill points.</p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="demo-tag">Points: <strong id="mhTotalPoints">0</strong></span>
+                <button type="button" class="btn btn-outline-glass btn-sm" onclick="switchDashboardView('view-overview')">
+                  <i class="bi bi-arrow-left me-1"></i> Back to Overview
+                </button>
+              </div>
+            </div>
+
+            <!-- Language & Level Filters -->
+            <div class="glass-card p-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="small fw-semibold text-muted-custom me-1">Language:</span>
+                <button type="button" class="btn btn-sm btn-primary-glow mh-lang-btn" data-lang="all" onclick="filterMistakeChallenges('all', null)">All</button>
+                <button type="button" class="btn btn-sm btn-outline-glass mh-lang-btn" data-lang="JavaScript" onclick="filterMistakeChallenges('JavaScript', null)">JavaScript</button>
+                <button type="button" class="btn btn-sm btn-outline-glass mh-lang-btn" data-lang="HTML" onclick="filterMistakeChallenges('HTML', null)">HTML</button>
+                <button type="button" class="btn btn-sm btn-outline-glass mh-lang-btn" data-lang="CSS" onclick="filterMistakeChallenges('CSS', null)">CSS</button>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="small fw-semibold text-muted-custom me-1">Level:</span>
+                <button type="button" class="btn btn-sm btn-primary-glow mh-level-btn" data-level="all" onclick="filterMistakeChallenges(null, 'all')">All</button>
+                <button type="button" class="btn btn-sm btn-outline-glass mh-level-btn" data-level="Beginner" onclick="filterMistakeChallenges(null, 'Beginner')">Beginner</button>
+                <button type="button" class="btn btn-sm btn-outline-glass mh-level-btn" data-level="Intermediate" onclick="filterMistakeChallenges(null, 'Intermediate')">Intermediate</button>
+                <button type="button" class="btn btn-sm btn-outline-glass mh-level-btn" data-level="Advanced" onclick="filterMistakeChallenges(null, 'Advanced')">Advanced</button>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <!-- Challenge List Column -->
+              <div class="col-lg-4">
+                <div class="glass-card p-3 h-100">
+                  <h6 class="fw-bold mb-3"><i class="bi bi-list-task text-accent me-2"></i>Coding Challenges (<span id="mhSolvedCount">0</span>/9)</h6>
+                  <div id="mistakeChallengeList" class="d-flex flex-column gap-2"></div>
+                </div>
+              </div>
+
+              <!-- Challenge Workspace Column -->
+              <div class="col-lg-8">
+                <div class="glass-card p-4 h-100">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <span id="mhActiveLangBadge" class="badge bg-primary">JavaScript</span>
+                      <span id="mhActiveLevelBadge" class="badge bg-info text-dark">Beginner</span>
+                      <span id="mhActivePointsBadge" class="badge bg-purple">+20 pts</span>
+                    </div>
+                    <span id="mhActiveStatusBadge" class="badge bg-secondary">Unsolved</span>
+                  </div>
+
+                  <h4 id="mhChallengeTitle" class="fw-bold mt-2 mb-1">Challenge Title</h4>
+                  <p id="mhChallengeDesc" class="text-muted-custom small mb-3"></p>
+
+                  <!-- Buggy Code Reference -->
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold text-muted-custom mb-1">
+                      <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>Buggy Code (Inspect Carefully):
+                    </label>
+                    <pre id="mhBuggyCodePreview" class="code-preview-box mb-0"></pre>
+                  </div>
+
+                  <!-- Student Editable Code Area -->
+                  <div class="mb-3">
+                    <label for="mhCodeEditor" class="form-label small fw-semibold text-accent mb-1">
+                      <i class="bi bi-code-square me-1"></i>Your Corrected Code:
+                    </label>
+                    <textarea id="mhCodeEditor" class="form-control code-editor-box" rows="6" spellcheck="false" placeholder="Edit the code here to fix the mistakes..."></textarea>
+                  </div>
+
+                  <!-- Hint Box -->
+                  <div id="mhHintBox" class="alert alert-warning py-2 px-3 small d-none mb-3">
+                    <i class="bi bi-lightbulb-fill me-1"></i> <strong>Hint:</strong> <span id="mhHintText"></span>
+                  </div>
+
+                  <!-- Feedback Alert -->
+                  <div id="mhFeedbackBox" class="alert py-2 px-3 small d-none mb-3"></div>
+
+                  <!-- Action Buttons -->
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-primary-glow" onclick="submitMistakeAnswer()">
+                      <i class="bi bi-check2-circle me-1"></i> Submit Answer
+                    </button>
+                    <button type="button" class="btn btn-outline-glass" onclick="toggleMistakeHint()">
+                      <i class="bi bi-lightbulb me-1"></i> Show Hint
+                    </button>
+                    <button type="button" class="btn btn-outline-glass" onclick="resetMistakeCode()">
+                      <i class="bi bi-arrow-clockwise me-1"></i> Reset Code
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End #view-mistake-hunter -->
+
+          <!-- =================================================
+               DASHBOARD VIEW 2: SKILL LEVEL TRACKER
+               ================================================= -->
+          <div id="view-skill-tracker" class="dashboard-view d-none">
+            <div class="glass-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <span class="badge-pill badge-purple mb-2 d-inline-block"><i class="bi bi-graph-up-arrow me-1"></i>Personal Skill Mastery</span>
+                <h3 class="fw-bold mb-1">Skill Level Tracker</h3>
+                <p class="text-muted-custom small mb-0">Track your growth across HTML, CSS, JavaScript, and Logical Thinking from Beginner to Advanced.</p>
+              </div>
+              <button type="button" class="btn btn-outline-glass btn-sm" onclick="switchDashboardView('view-overview')">
+                <i class="bi bi-arrow-left me-1"></i> Back to Overview
+              </button>
+            </div>
+
+            <!-- Overall Skill Level Summary Banner -->
+            <div class="glass-card p-4 mb-4 skill-overall-banner">
+              <div class="row align-items-center g-3">
+                <div class="col-md-7">
+                  <span class="small text-uppercase fw-semibold text-accent">Current Overall Skill Level</span>
+                  <div class="d-flex align-items-center gap-3 mt-1">
+                    <h2 id="stOverallLevel" class="fw-bold mb-0">Beginner</h2>
+                    <span id="stOverallPercentBadge" class="badge-pill">25%</span>
+                  </div>
+                  <p id="stOverallTip" class="small text-muted-custom mt-2 mb-0">
+                    Complete Mistake Hunter challenges, Arena quizzes, and Study Planner tasks to level up!
+                  </p>
+                </div>
+                <div class="col-md-5">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Overall Mastery Progress</span>
+                    <span id="stOverallPercentText" class="fw-bold text-accent">25%</span>
+                  </div>
+                  <div class="progress custom-progress mb-2" style="height: 12px;">
+                    <div id="stOverallProgressBar" class="progress-bar progress-bar-striped progress-bar-animated gradient-purple-blue" style="width: 25%;"></div>
+                  </div>
+                  <div class="d-flex justify-content-between small text-muted-custom">
+                    <span>Beginner (0-39%)</span>
+                    <span>Intermediate (40-74%)</span>
+                    <span>Advanced (75%+)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Core Skill Progress Cards -->
+            <div id="skillTrackerCards" class="row g-4 mb-4"></div>
+
+            <!-- Visual Progress Chart (Pure JS + Bootstrap) -->
+            <div class="glass-card p-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <h5 class="fw-bold mb-0"><i class="bi bi-bar-chart-fill text-accent me-2"></i>Visual Skill Progress Chart</h5>
+                  <span class="small text-muted-custom">Compare your progress against Beginner, Intermediate (40%), and Advanced (75%) milestones</span>
+                </div>
+                <div class="d-flex gap-2 small">
+                  <span class="badge bg-secondary">0-39% Beginner</span>
+                  <span class="badge bg-info text-dark">40-74% Intermediate</span>
+                  <span class="badge bg-purple">75-100% Advanced</span>
+                </div>
+              </div>
+              <div id="skillVisualChart" class="skill-visual-chart mt-3"></div>
+            </div>
+          </div><!-- End #view-skill-tracker -->
+
+          <!-- =================================================
+               DASHBOARD VIEW 3: MY ACHIEVEMENT PALACE
+               ================================================= -->
+          <div id="view-achievements" class="dashboard-view d-none">
+            <div class="glass-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <span class="badge-pill badge-purple mb-2 d-inline-block"><i class="bi bi-gem me-1"></i>Trophy Room &amp; Rewards</span>
+                <h3 class="fw-bold mb-1">My Achievement Palace</h3>
+                <p class="text-muted-custom small mb-0">Celebrate your milestones with badges, stars, trophies, and verifiable demo certificates.</p>
+              </div>
+              <button type="button" class="btn btn-outline-glass btn-sm" onclick="switchDashboardView('view-overview')">
+                <i class="bi bi-arrow-left me-1"></i> Back to Overview
+              </button>
+            </div>
+
+            <!-- Palace Summary Stats -->
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-lg-3">
+                <div class="glass-card p-3 text-center">
+                  <i class="bi bi-lightning-fill text-accent fs-4"></i>
+                  <div id="palaceTotalPoints" class="fs-3 fw-bold mt-1">0</div>
+                  <div class="small text-muted-custom">Total Points</div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="glass-card p-3 text-center">
+                  <i class="bi bi-check2-all text-accent fs-4"></i>
+                  <div id="palaceCompletedCount" class="fs-3 fw-bold mt-1">0</div>
+                  <div class="small text-muted-custom">Challenges Completed</div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="glass-card p-3 text-center">
+                  <i class="bi bi-trophy-fill text-warning fs-4"></i>
+                  <div id="palaceUnlockedCount" class="fs-3 fw-bold mt-1">0 / 10</div>
+                  <div class="small text-muted-custom">Unlocked Rewards</div>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="glass-card p-3 text-center">
+                  <i class="bi bi-award-fill text-accent fs-4"></i>
+                  <div id="palaceRankTitle" class="fs-5 fw-bold mt-2">Bronze Explorer</div>
+                  <div class="small text-muted-custom">Palace Title</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="glass-card p-3 mb-4 d-flex flex-wrap align-items-center gap-2">
+              <span class="small fw-semibold text-muted-custom me-1">Filter Category:</span>
+              <button type="button" class="btn btn-sm btn-primary-glow ach-filter-btn" data-type="all" onclick="filterAchievements('all')">All</button>
+              <button type="button" class="btn btn-sm btn-outline-glass ach-filter-btn" data-type="Badge" onclick="filterAchievements('Badge')">Badges</button>
+              <button type="button" class="btn btn-sm btn-outline-glass ach-filter-btn" data-type="Star" onclick="filterAchievements('Star')">Stars</button>
+              <button type="button" class="btn btn-sm btn-outline-glass ach-filter-btn" data-type="Trophy" onclick="filterAchievements('Trophy')">Trophies</button>
+              <button type="button" class="btn btn-sm btn-outline-glass ach-filter-btn" data-type="Certificate" onclick="filterAchievements('Certificate')">Certificates</button>
+            </div>
+
+            <!-- Trophy Room Grid -->
+            <div id="achievementGrid" class="row g-4"></div>
+          </div><!-- End #view-achievements -->
+
+          <!-- =================================================
+               DASHBOARD VIEW 4: SMART STUDY PLANNER
+               ================================================= -->
+          <div id="view-study-planner" class="dashboard-view d-none">
+            <div class="glass-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <span class="badge-pill badge-purple mb-2 d-inline-block"><i class="bi bi-calendar2-week me-1"></i>Organized Learning Schedule</span>
+                <h3 class="fw-bold mb-1">Smart Study Planner</h3>
+                <p class="text-muted-custom small mb-0">Plan daily &amp; weekly topics, track completion, and get personalized study recommendations.</p>
+              </div>
+              <button type="button" class="btn btn-outline-glass btn-sm" onclick="switchDashboardView('view-overview')">
+                <i class="bi bi-arrow-left me-1"></i> Back to Overview
+              </button>
+            </div>
+
+            <div class="row g-4">
+              <!-- Left Column: Add Task Form + Smart Recommendations -->
+              <div class="col-lg-5">
+                <!-- Add Study Task Form -->
+                <div class="glass-card p-4 mb-4">
+                  <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle text-accent me-2"></i>Add Study Task</h5>
+                  <form id="studyPlannerForm" onsubmit="addStudyTask(event)">
+                    <div class="mb-3">
+                      <label for="spSubject" class="form-label small fw-semibold">Subject</label>
+                      <select id="spSubject" class="form-select planner-input" required>
+                        <option value="HTML">HTML</option>
+                        <option value="CSS">CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Logical Thinking">Logical Thinking</option>
+                        <option value="General">General Study</option>
+                      </select>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="spTopic" class="form-label small fw-semibold">Topic / Task Description</label>
+                      <input type="text" id="spTopic" class="form-control planner-input" placeholder="e.g., Practice CSS Flexbox Layout" required>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                      <div class="col-sm-6">
+                        <label for="spDate" class="form-label small fw-semibold">Study Date</label>
+                        <input type="date" id="spDate" class="form-control planner-input" required>
+                      </div>
+                      <div class="col-sm-6">
+                        <label for="spFrequency" class="form-label small fw-semibold">Schedule Type</label>
+                        <select id="spFrequency" class="form-select planner-input">
+                          <option value="Daily">Daily Task</option>
+                          <option value="Weekly">Weekly Goal</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="spPriority" class="form-label small fw-semibold">Priority</label>
+                      <select id="spPriority" class="form-select planner-input">
+                        <option value="High">High Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                      </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-glow w-100">
+                      <i class="bi bi-calendar-plus me-1"></i> Add to Study Plan
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Smart Study Recommendations -->
+                <div class="glass-card p-4">
+                  <h5 class="fw-bold mb-2"><i class="bi bi-stars text-accent me-2"></i>Smart Recommendations</h5>
+                  <p class="small text-muted-custom mb-3">Generated from your pending tasks and current skill tracker levels:</p>
+                  <div id="studyRecommendationsList" class="d-flex flex-column gap-2"></div>
+                </div>
+              </div>
+
+              <!-- Right Column: Task Stats, Filters & List -->
+              <div class="col-lg-7">
+                <div class="glass-card p-4 h-100">
+                  <!-- Task Summary Counters -->
+                  <div class="row g-2 mb-3 text-center">
+                    <div class="col-4">
+                      <div class="p-2 rounded role-mini-card">
+                        <div id="spTotalCount" class="fs-5 fw-bold">0</div>
+                        <div class="small text-muted-custom">Total</div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="p-2 rounded role-mini-card">
+                        <div id="spPendingCount" class="fs-5 fw-bold text-warning">0</div>
+                        <div class="small text-muted-custom">Pending</div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="p-2 rounded role-mini-card">
+                        <div id="spDoneCount" class="fs-5 fw-bold text-success">0</div>
+                        <div class="small text-muted-custom">Completed</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Filter Tabs -->
+                  <div class="d-flex flex-wrap gap-2 mb-3 pb-2 border-bottom border-subtle">
+                    <button type="button" class="btn btn-sm btn-primary-glow sp-filter-btn" data-filter="all" onclick="filterStudyTasks('all')">All</button>
+                    <button type="button" class="btn btn-sm btn-outline-glass sp-filter-btn" data-filter="Daily" onclick="filterStudyTasks('Daily')">Daily</button>
+                    <button type="button" class="btn btn-sm btn-outline-glass sp-filter-btn" data-filter="Weekly" onclick="filterStudyTasks('Weekly')">Weekly</button>
+                    <button type="button" class="btn btn-sm btn-outline-glass sp-filter-btn" data-filter="pending" onclick="filterStudyTasks('pending')">Pending</button>
+                    <button type="button" class="btn btn-sm btn-outline-glass sp-filter-btn" data-filter="completed" onclick="filterStudyTasks('completed')">Completed</button>
+                  </div>
+
+                  <!-- Task List -->
+                  <div id="studyTaskList" class="d-flex flex-column gap-2"></div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End #view-study-planner -->
+
+          <!-- =================================================
+               DASHBOARD VIEW 5: COMPETE WITH FRIENDS
+               ================================================= -->
+          <div id="view-compete" class="dashboard-view d-none">
+            <div class="glass-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <span class="badge-pill badge-purple mb-2 d-inline-block"><i class="bi bi-people-fill me-1"></i>Friendly Competition Arena</span>
+                <h3 class="fw-bold mb-1">Compete With Friends</h3>
+                <p class="text-muted-custom small mb-0">Complete daily &amp; weekly coding quizzes, earn points, and climb the student leaderboard.</p>
+              </div>
+              <button type="button" class="btn btn-outline-glass btn-sm" onclick="switchDashboardView('view-overview')">
+                <i class="bi bi-arrow-left me-1"></i> Back to Overview
+              </button>
+            </div>
+
+            <!-- Player Rank Banner -->
+            <div class="glass-card p-3 mb-4">
+              <div class="row align-items-center g-3">
+                <div class="col-md-5 d-flex align-items-center gap-2">
+                  <label for="studentDisplayName" class="small fw-semibold text-muted-custom text-nowrap mb-0">Your Name:</label>
+                  <input type="text" id="studentDisplayName" class="form-control form-control-sm planner-input" maxlength="22" placeholder="Enter your name">
+                  <button type="button" class="btn btn-sm btn-outline-glass" onclick="updateStudentDisplayName()">Save</button>
+                </div>
+                <div class="col-md-7 d-flex flex-wrap justify-content-md-end gap-3 small">
+                  <span>Current Rank: <strong id="arenaUserRank" class="text-accent">#7</strong></span>
+                  <span>Your Points: <strong id="arenaUserPoints" class="text-accent">0 pts</strong></span>
+                  <span>Arena Completed: <strong id="arenaCompletedCount" class="text-accent">0/6</strong></span>
+                  <span class="demo-tag">Sample Peer Data</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <!-- Left Column: Challenges & Interactive Quiz Box -->
+              <div class="col-lg-7">
+                <div class="glass-card p-4 mb-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-lightning-charge text-accent me-2"></i>Daily &amp; Weekly Challenges</h5>
+                    <div class="d-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-primary-glow arena-filter-btn" data-schedule="all" onclick="filterArenaChallenges('all')">All</button>
+                      <button type="button" class="btn btn-sm btn-outline-glass arena-filter-btn" data-schedule="Daily" onclick="filterArenaChallenges('Daily')">Daily</button>
+                      <button type="button" class="btn btn-sm btn-outline-glass arena-filter-btn" data-schedule="Weekly" onclick="filterArenaChallenges('Weekly')">Weekly</button>
+                    </div>
+                  </div>
+                  <div id="arenaChallengeList" class="d-flex flex-column gap-3"></div>
+                </div>
+
+                <!-- Active Quiz Panel -->
+                <div id="arenaQuizPanel" class="glass-card p-4 d-none">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span id="quizMetaBadge" class="badge bg-purple">Daily &bull; Beginner</span>
+                    <span id="quizPointsBadge" class="demo-tag">+25 pts</span>
+                  </div>
+                  <h5 id="quizQuestionTitle" class="fw-bold mt-2">Quiz Question</h5>
+                  <pre id="quizCodeSnippet" class="code-preview-box d-none my-2"></pre>
+                  <div id="quizOptionsList" class="d-flex flex-column gap-2 my-3"></div>
+                  <div id="quizFeedbackBox" class="alert py-2 px-3 small d-none mb-0"></div>
+                </div>
+              </div>
+
+              <!-- Right Column: Friends Leaderboard -->
+              <div class="col-lg-5">
+                <div class="glass-card p-4 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-award text-warning me-2"></i>Friends Leaderboard</h5>
+                    <span class="small text-muted-custom">Live Points</span>
+                  </div>
+                  <div id="arenaLeaderboardList" class="d-flex flex-column gap-2"></div>
+                </div>
+              </div>
+            </div>
+          </div><!-- End #view-compete -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 4: 3D-INSPIRED COMPETENCY MAP
+       ========================================================= -->
+  <section id="page-map" class="app-page d-none">
+    <div class="container py-5">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+          <span class="badge-pill mb-2 d-inline-block">Interactive Capability Network</span>
+          <h2 class="fw-bold mb-1">3D-Inspired Competency Map</h2>
+          <p class="text-muted-custom mb-0">
+            Click any glowing node around <strong>Organizational Capability</strong> to inspect its progress and open details.
+          </p>
+        </div>
+        <span class="demo-tag align-self-start align-self-md-end">Sample Proficiency Indicators</span>
+      </div>
+
+      <div class="row g-4 align-items-center">
+        <!-- Left Column: Visual 3D-Inspired Network Map -->
+        <div class="col-lg-7">
+          <div class="glass-card p-3 p-md-4 map-wrapper">
+            <div class="map-stage">
+              <!-- Decorative 3D Perspective Orbit Rings -->
+              <div class="orbit-ring orbit-outer" aria-hidden="true"></div>
+              <div class="orbit-ring orbit-inner" aria-hidden="true"></div>
+
+              <!-- SVG Connector Lines from Center (300,250) to 6 Nodes -->
+              <svg class="map-lines" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true">
+                <line id="line-ai" x1="300" y1="250" x2="300" y2="65" class="connector-line active-line" />
+                <line id="line-cyber" x1="300" y1="250" x2="495" y2="155" class="connector-line" />
+                <line id="line-cloud" x1="300" y1="250" x2="495" y2="345" class="connector-line" />
+                <line id="line-data" x1="300" y1="250" x2="300" y2="435" class="connector-line" />
+                <line id="line-software" x1="300" y1="250" x2="105" y2="345" class="connector-line" />
+                <line id="line-comm" x1="300" y1="250" x2="105" y2="155" class="connector-line" />
+              </svg>
+
+              <!-- Central Hub Node -->
+              <div class="center-node">
+                <i class="bi bi-cpu-fill fs-4 mb-1"></i>
+                <span>ORGANIZATIONAL<br>CAPABILITY</span>
+              </div>
+
+              <!-- 6 Clickable Competency Nodes -->
+              <button type="button" class="map-node node-1 active" data-id="ai" onclick="selectCompetency('ai')">
+                <i class="bi bi-robot"></i>
+                <span>AI / ML</span>
+              </button>
+
+              <button type="button" class="map-node node-2" data-id="cyber" onclick="selectCompetency('cyber')">
+                <i class="bi bi-shield-lock"></i>
+                <span>Cybersecurity</span>
+              </button>
+
+              <button type="button" class="map-node node-3" data-id="cloud" onclick="selectCompetency('cloud')">
+                <i class="bi bi-cloud-check"></i>
+                <span>Cloud Computing</span>
+              </button>
+
+              <button type="button" class="map-node node-4" data-id="data" onclick="selectCompetency('data')">
+                <i class="bi bi-bar-chart"></i>
+                <span>Data Analytics</span>
+              </button>
+
+              <button type="button" class="map-node node-5" data-id="software" onclick="selectCompetency('software')">
+                <i class="bi bi-code-slash"></i>
+                <span>Software Dev</span>
+              </button>
+
+              <button type="button" class="map-node node-6" data-id="comm" onclick="selectCompetency('comm')">
+                <i class="bi bi-chat-square-text"></i>
+                <span>Communication</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Selected Competency Live Preview Panel -->
+        <div class="col-lg-5">
+          <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span id="mapPreviewCategory" class="badge-pill">Technical Domain</span>
+              <span class="small text-muted-custom">Selected Node</span>
+            </div>
+            <h3 id="mapPreviewTitle" class="fw-bold mt-2">AI / ML</h3>
+            <p id="mapPreviewDesc" class="text-muted-custom">
+              Designing intelligent models, automating workflows, and applying machine learning responsibly across teams.
+            </p>
+
+            <!-- Simple Progress Indicator -->
+            <div class="my-4">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Sample Capability Readiness</span>
+                <span id="mapPreviewPercent" class="fw-bold text-accent">78%</span>
+              </div>
+              <div class="progress custom-progress">
+                <div id="mapPreviewBar" class="progress-bar" style="width: 78%;"></div>
+              </div>
+            </div>
+
+            <!-- Quick Skill Tags -->
+            <div class="mb-4">
+              <div class="small text-muted-custom mb-2">Key Skill Categories:</div>
+              <div id="mapPreviewTags" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <button class="btn btn-primary-glow w-100" onclick="openSelectedSkillDetails()">
+              View Full Skill Details <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 5: SKILL DETAILS
+       ========================================================= -->
+  <section id="page-skills" class="app-page d-none">
+    <div class="container py-5">
+      <!-- Top Bar with Back Button and Competency Switcher -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <button class="btn btn-outline-glass btn-sm" onclick="showPage('page-map')">
+          <i class="bi bi-arrow-left me-1"></i> Back to Competency Map
+        </button>
+
+        <div class="d-flex flex-wrap gap-2" id="skillQuickTabs">
+          <button class="btn btn-sm btn-outline-glass skill-tab-btn" data-id="ai" onclick="openSkillDetails('ai')">AI / ML</button>
+          <button class="btn btn-sm btn-outline-glass skill-tab-btn" data-id="cyber" onclick="openSkillDetails('cyber')">Cybersecurity</button>
+          <button class="btn btn-sm btn-outline-glass skill-tab-btn" data-id="cloud" onclick="openSkillDetails('cloud')">Cloud</button>
+          <button class="btn btn-sm btn-outline-glass skill-tab-btn" data-id="data" onclick="openSkillDetails('data')">Data Analytics</button>
+          <button class="btn btn-sm btn-outline-glass skill-tab-btn" data-id="software" onclick="openSkillDetails('software')">Software Dev</button>
+          <button class="btn btn-sm btn-outline-glass skill-tab-btn" data-id="comm" onclick="openSkillDetails('comm')">Communication</button>
+        </div>
+      </div>
+
+      <!-- Main Skill Details Card -->
+      <div class="glass-card p-4 p-lg-5 mb-4">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-8">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span id="skillCategoryBadge" class="badge-pill">Technical Domain</span>
+              <span class="demo-tag">Demonstration Data</span>
+            </div>
+            <h2 id="skillTitle" class="fw-bold display-6 mb-2">AI / ML</h2>
+            <p id="skillDescription" class="lead text-muted-custom mb-0"></p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <div class="p-3 rounded bg-soft-accent d-inline-block text-start w-100">
+              <div class="small text-muted-custom">Sample Overall Readiness</div>
+              <div id="skillMainScore" class="display-6 fw-bold text-accent">78%</div>
+              <div class="small text-muted-custom" id="skillLearnersCount">48 Demo Learners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill Categories & Sample Proficiency Indicators -->
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="glass-card p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-layers text-accent me-2"></i>Skill Categories &amp; Sample Proficiency</h5>
+            <div id="skillProficiencyList" class="d-flex flex-column gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Learning Recommendations -->
+        <div class="col-lg-6">
+          <div class="glass-card p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-journal-bookmark text-accent me-2"></i>Learning Recommendations</h5>
+            <div id="skillRecommendations" class="d-flex flex-column gap-3"></div>
+            <div id="pathwayFeedback" class="alert alert-info mt-3 mb-0 py-2 small d-none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CERTIFICATE PREVIEW MODAL (My Achievement Palace)
+       ========================================================= -->
+  <div class="modal fade" id="certificateModal" tabindex="-1" aria-labelledby="certificateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-card border-subtle">
+        <div class="modal-header border-subtle">
+          <h5 class="modal-title fw-bold" id="certificateModalLabel"><i class="bi bi-patch-check-fill text-accent me-2"></i>Achievement Certificate</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="certificate-preview p-4 text-center rounded">
+            <div class="small text-uppercase fw-bold text-accent mb-2">Capacity Connect &bull; Certificate of Achievement</div>
+            <h3 id="certTitle" class="fw-bold mb-2">Frontend Foundations</h3>
+            <p class="small text-muted-custom mb-3">This certificate is proudly awarded to</p>
+            <h4 id="certRecipient" class="fw-bold text-gradient mb-3">Capacity Connect Student</h4>
+            <p id="certDescription" class="small mb-4"></p>
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-subtle small text-muted-custom">
+              <span>Status: <strong class="text-success">Verified Milestone</strong></span>
+              <span id="certDate">Issued Today</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-subtle">
+          <button type="button" class="btn btn-outline-glass btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle (for responsive navbar collapse & modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

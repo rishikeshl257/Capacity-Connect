@@ -1,0 +1,981 @@
+/* =========================================================
+   CAPACITY CONNECT - MAIN STYLESHEET
+   Uses CSS variables for easy Dark / Light theme switching
+   ========================================================= */
+
+:root {
+  --bg-main: #060d1f;
+  --bg-secondary: #0b1630;
+  --bg-card: rgba(15, 28, 58, 0.72);
+  --border-card: rgba(56, 189, 248, 0.2);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent-cyan: #00d4ff;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --code-bg: #081229;
+  --code-text: #e2e8f0;
+  --shadow-glow: 0 10px 30px rgba(0, 212, 255, 0.14);
+  --navbar-bg: rgba(6, 13, 31, 0.88);
+}
+
+/* Light Theme Override Variables */
+[data-theme="light"] {
+  --bg-main: #f1f5f9;
+  --bg-secondary: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --border-card: rgba(37, 99, 235, 0.2);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-cyan: #0284c7;
+  --accent-blue: #2563eb;
+  --accent-purple: #7c3aed;
+  --code-bg: #0f172a;
+  --code-text: #f8fafc;
+  --shadow-glow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --navbar-bg: rgba(255, 255, 255, 0.92);
+}
+
+/* Base Body Styling */
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top right, #0f254d 0%, var(--bg-main) 55%);
+  color: var(--text-main);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="light"] body {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+/* Reusable Text & Border Helpers */
+.text-accent {
+  color: var(--accent-cyan) !important;
+}
+
+.text-muted-custom {
+  color: var(--text-muted) !important;
+}
+
+.text-main {
+  color: var(--text-main) !important;
+}
+
+.border-subtle {
+  border-color: var(--border-card) !important;
+}
+
+.bg-soft-accent {
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid var(--border-card);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================
+   NAVBAR & SEARCH DROPDOWN
+   ========================================================= */
+.app-navbar {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-card);
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  color: #ffffff;
+}
+
+.brand-text {
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.3px;
+}
+
+.navbar .nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.navbar-toggler {
+  border-color: var(--border-card);
+  color: var(--text-main);
+}
+
+/* Search Box */
+.search-box {
+  position: relative;
+  width: 210px;
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.search-box input {
+  padding-left: 30px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+  border-radius: 8px;
+}
+
+.search-box input:focus {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  box-shadow: var(--shadow-glow);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.search-result-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.search-result-item:hover {
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--accent-cyan);
+}
+
+/* =========================================================
+   GLASSMORPHISM CARDS, BADGES & BUTTONS
+   ========================================================= */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow-glow);
+}
+
+.hover-lift {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-cyan);
+}
+
+.badge-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.demo-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.18);
+  color: var(--accent-cyan);
+  border: 1px dashed var(--border-card);
+}
+
+.btn-primary-glow {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-glow:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 212, 255, 0.38);
+}
+
+.btn-outline-glass {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.btn-outline-glass:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* Custom Progress Bars */
+.custom-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.custom-progress .progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  transition: width 0.5s ease;
+}
+
+/* =========================================================
+   LANDING PAGE HERO & ANIMATED BACKGROUND
+   ========================================================= */
+.hero-section {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.hero-bg-network {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: floatOrb 8s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 260px;
+  height: 260px;
+  background: var(--accent-cyan);
+  top: -40px;
+  right: 12%;
+}
+
+.orb-2 {
+  width: 220px;
+  height: 220px;
+  background: var(--accent-blue);
+  bottom: 0;
+  left: 8%;
+  animation-delay: 2s;
+}
+
+.orb-3 {
+  width: 140px;
+  height: 140px;
+  background: #38bdf8;
+  top: 40%;
+  left: 45%;
+  animation-delay: 4s;
+}
+
+@keyframes floatOrb {
+  from { transform: translateY(0px) scale(1); }
+  to { transform: translateY(-22px) scale(1.08); }
+}
+
+.section-intro {
+  max-width: 650px;
+}
+
+.feature-icon,
+.persona-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid var(--border-card);
+}
+
+.role-mini-card {
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+}
+
+.persona-list li {
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+}
+
+.app-footer {
+  border-top: 1px solid var(--border-card);
+}
+
+/* =========================================================
+   DASHBOARD SIDEBAR & SIMPLE BAR CHART
+   ========================================================= */
+.dashboard-sidebar {
+  width: 245px;
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width 0.25s ease;
+}
+
+.dashboard-sidebar.collapsed {
+  width: 76px;
+}
+
+.dashboard-sidebar.collapsed .sidebar-label {
+  display: none;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(0, 212, 255, 0.14);
+  color: var(--accent-cyan);
+}
+
+/* Simple Vertical Bar Chart (Pure CSS + JS) */
+.simple-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  align-items: end;
+  height: 220px;
+  padding-top: 24px;
+}
+
+.chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.chart-value {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.chart-bar-track {
+  width: 100%;
+  max-width: 42px;
+  height: 150px;
+  background: rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.chart-bar-fill {
+  width: 100%;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue));
+  transition: height 0.45s ease;
+}
+
+.chart-col:hover .chart-bar-fill {
+  filter: brightness(1.2);
+}
+
+.chart-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-align: center;
+}
+
+.activity-list .list-group-item {
+  background: transparent;
+  color: var(--text-main);
+  border-color: var(--border-card);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* =========================================================
+   PAGE 4: 3D-INSPIRED COMPETENCY MAP
+   ========================================================= */
+.map-wrapper {
+  perspective: 1000px;
+}
+
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.map-wrapper:hover .map-stage {
+  transform: rotateX(4deg);
+}
+
+/* Glowing Concentric Rings */
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 212, 255, 0.28);
+  pointer-events: none;
+}
+
+.orbit-outer {
+  width: 380px;
+  height: 380px;
+  animation: slowSpin 36s linear infinite;
+}
+
+.orbit-inner {
+  width: 220px;
+  height: 220px;
+  border-style: solid;
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+@keyframes slowSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* SVG Connector Lines */
+.map-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.connector-line {
+  stroke: rgba(56, 189, 248, 0.28);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  transition: all 0.3s ease;
+}
+
+.connector-line.active-line {
+  stroke: var(--accent-cyan);
+  stroke-width: 3.5;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 6px var(--accent-cyan));
+}
+
+/* Central Node */
+.center-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.25), rgba(15, 28, 58, 0.95));
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.35);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  z-index: 3;
+}
+
+/* 6 Outer Clickable Competency Nodes */
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 122px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  transition: all 0.25s ease;
+  z-index: 4;
+}
+
+.map-node i {
+  font-size: 1.25rem;
+  color: var(--accent-cyan);
+}
+
+.map-node:hover,
+.map-node.active {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.45);
+  transform: translate(-50%, -54%) scale(1.06);
+}
+
+/* Coordinates matching the SVG lines */
+.node-1 { top: 13%; left: 50%; }
+.node-2 { top: 31%; left: 82.5%; }
+.node-3 { top: 69%; left: 82.5%; }
+.node-4 { top: 87%; left: 50%; }
+.node-5 { top: 69%; left: 17.5%; }
+.node-6 { top: 31%; left: 17.5%; }
+
+/* Skill Detail Tabs */
+.skill-tab-btn.active {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS (Mobile & Tablet)
+   ========================================================= */
+@media (max-width: 991px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  .dashboard-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+  .dashboard-sidebar.collapsed {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .search-box {
+    width: 150px;
+  }
+  .map-stage {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .orbit-ring,
+  .map-lines {
+    display: none;
+  }
+  .center-node {
+    position: static;
+    transform: none;
+    grid-column: 1 / -1;
+    margin: 0 auto 8px;
+    width: 130px;
+    height: 130px;
+  }
+  .map-node {
+    position: static;
+    transform: none;
+    width: 100%;
+  }
+  .map-node:hover,
+  .map-node.active {
+    transform: translateY(-2px);
+  }
+  .simple-bar-chart {
+    gap: 6px;
+  }
+}
+
+/* =========================================================
+   NEW LEARNING HUB & 5 INTERACTIVE FEATURES STYLES
+   ========================================================= */
+.badge-purple {
+  background: rgba(139, 92, 246, 0.16);
+  color: #c4b5fd;
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+[data-theme="light"] .badge-purple {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.bg-purple {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)) !important;
+  color: #ffffff !important;
+}
+
+.gradient-purple-blue {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)) !important;
+}
+
+/* Quick-Access Learning Hub Cards on Dashboard Overview */
+.hub-feature-card {
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hub-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-purple);
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.22);
+}
+
+.hub-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.hub-icon-blue {
+  background: linear-gradient(135deg, #2563eb, #00d4ff);
+}
+
+.hub-icon-purple {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+.hub-icon-gold {
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+}
+
+.hub-icon-cyan {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+}
+
+/* 1. Mistake Hunter Code Boxes & Challenge List */
+.mh-challenge-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.mh-challenge-item:hover,
+.mh-challenge-item.active {
+  border-color: var(--accent-cyan);
+  background: rgba(59, 130, 246, 0.14);
+}
+
+.code-preview-box,
+.code-editor-box {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  background: var(--code-bg) !important;
+  color: var(--code-text) !important;
+  border: 1px solid var(--border-card) !important;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.code-preview-box {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.code-editor-box:focus {
+  border-color: var(--accent-purple) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22) !important;
+}
+
+/* 2. Skill Level Tracker & Visual Chart */
+.skill-overall-banner {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.18));
+}
+
+.skill-visual-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skill-chart-row {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+}
+
+.skill-chart-track {
+  position: relative;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.skill-chart-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple));
+  transition: width 0.55s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.milestone-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+/* 3. My Achievement Palace (Trophy Room) */
+.trophy-card {
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+
+.trophy-card.unlocked {
+  background: linear-gradient(160deg, rgba(59, 130, 246, 0.14), rgba(139, 92, 246, 0.14));
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
+}
+
+.trophy-card.unlocked:hover {
+  transform: translateY(-5px);
+}
+
+.trophy-card.locked {
+  opacity: 0.68;
+  filter: grayscale(0.45);
+}
+
+.trophy-pedestal-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  margin: 0 auto;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid var(--border-card);
+  color: var(--text-muted);
+}
+
+.trophy-card.unlocked .trophy-pedestal-icon {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+}
+
+.certificate-preview {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.14));
+  border: 2px dashed var(--accent-purple);
+}
+
+.modal-content.glass-card {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .modal-content .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* 4. Smart Study Planner */
+.planner-input {
+  background: var(--bg-secondary) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-card) !important;
+}
+
+.planner-input:focus {
+  border-color: var(--accent-cyan) !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2) !important;
+}
+
+.study-task-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.study-task-item.task-completed {
+  opacity: 0.72;
+}
+
+.study-task-item.task-completed .task-topic-text {
+  text-decoration: line-through;
+}
+
+/* 5. Compete With Friends (Arena & Leaderboard) */
+.arena-challenge-card {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.arena-challenge-card:hover {
+  border-color: var(--accent-purple);
+  transform: translateY(-2px);
+}
+
+.quiz-option-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--border-card);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.quiz-option-btn:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.12);
+}
+
+.leaderboard-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--border-card);
+}
+
+.leaderboard-row.is-user {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+  border-color: var(--accent-purple);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.22);
+}
+
+.rank-pill {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.rank-pill.rank-1 {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #0f172a;
+}
+
+.rank-pill.rank-2 {
+  background: linear-gradient(135deg, #94a3b8, #e2e8f0);
+  color: #0f172a;
+}
+
+.rank-pill.rank-3 {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+  color: #ffffff;
+}
